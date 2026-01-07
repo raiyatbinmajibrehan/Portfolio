@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Raiyat Bin Majib Rehan | Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Lenis Smooth Scroll Core */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        :root {
+            --glass-surface: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --text-primary: #111827;
+            --accent-blue: #007AFF; 
+            --accent-cyan: #5AC8FA;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F7;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            /* Cursor hidden by default, shown via JS on desktop */
+            cursor: default; 
+        }
+
+        @media (min-width: 1024px) {
+            body { cursor: none; }
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 9999;
+            pointer-events: none;
+            display: none; /* Hidden on mobile */
+        }
+        
+        @media (min-width: 1024px) {
+            .cursor-dot, .cursor-outline { display: block; }
+        }
+
+        .cursor-dot { width: 8px; height: 8px; background-color: black; }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            transition: width 0.2s, height 0.2s;
+        }
+
+        body.hovering .cursor-outline {
+            width: 65px; height: 65px;
+            background-color: rgba(0, 122, 255, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        h1, h2, h3, .brand { font-family: 'Outfit', sans-serif; }
+
+        /* --- Animations & Effects --- */
+        .bright-up {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 0 0px rgba(0, 122, 255, 0);
+        }
+        .bright-up:hover {
+            box-shadow: 0 0 25px rgba(0, 122, 255, 0.5);
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .liquid-bg {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; background: #ffffff; overflow: hidden;
+        }
+        .blob { position: absolute; filter: blur(80px); opacity: 0.8; border-radius: 50%; }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #dbeafe; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #e0f2fe; }
+
+        .text-shimmer {
+            background: linear-gradient(to right, #007AFF, #5AC8FA, #007AFF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-size: 200% auto; animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        /* --- Glass Panels --- */
+        .glass-panel {
+            background: var(--glass-surface);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        @media (min-width: 1024px) {
+            .glass-panel:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 50px -10px rgba(0, 122, 255, 0.15);
+            }
+        }
+
+        .card-badge {
+            position: absolute; top: 1rem; left: 1rem;
+            background: white; color: var(--accent-blue);
+            padding: 4px 12px; border-radius: 8px;
+            font-size: 10px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .sync-pulse {
+            width: 8px; height: 8px; background: #10b981; border-radius: 50%;
+            display: inline-block; margin-right: 8px;
+            box-shadow: 0 0 8px #10b981; animation: blink 1.5s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        
+        .reveal-clip { clip-path: inset(0 0 100% 0); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(#9ca3af 1px, transparent 1px); background-size: 30px 30px;"></div>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full z-50 px-4 md:px-6 py-4 md:py-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-panel rounded-full px-5 md:px-8 py-3">
+            <div class="brand text-lg md:text-xl font-bold tracking-tighter hover-target">MD. RAIYAT<span class="text-blue-600">.</span></div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
+                <a href="#about" class="hover:text-blue-600 transition-colors hover-target">About</a>
+                <a href="#experience" class="hover:text-blue-600 transition-colors hover-target">Timeline</a>
+                <a href="#feed" class="hover:text-blue-600 transition-colors hover-target">Activity</a>
+                <a href="#skills" class="hover:text-blue-600 transition-colors hover-target">Arsenal</a>
+            </div>
+            <div class="flex gap-3">
+                <a href="https://linkedin.com/in/raiyatrehan" target="_blank" class="bright-up bg-gray-900 text-white px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium flex items-center gap-2 hover-target shadow-lg">
+                    <span>Connect</span> <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="min-h-screen flex items-center justify-center pt-24 md:pt-20 relative">
+        <div class="max-w-7xl mx-auto w-full px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 md:space-y-8 z-10 text-center lg:text-left">
+                <div class="reveal-item inline-block px-4 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-600 text-[10px] md:text-xs font-bold uppercase tracking-wider hover-target">
+                    IT Executive @ Betopia Group
+                </div>
+                <h1 class="reveal-item text-5xl md:text-8xl font-black leading-tight tracking-tight">
+                    Architecting <br> <span class="text-shimmer">Connectivity.</span>
+                </h1>
+                <p class="reveal-item text-lg md:text-xl text-gray-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                    I am <strong>Md. Raiyat Bin Majib Rehan</strong>. A tech-driven professional transforming complex hardware and network requirements into smart, reliable solutions.
+                </p>
+                <div class="reveal-item flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4 pt-4">
+                    <div class="glass-panel px-4 md:px-6 py-3 md:py-4 rounded-2xl text-center hover-target">
+                        <span class="block text-xl md:text-2xl font-bold text-gray-900">CCNA</span>
+                        <span class="text-[10px] text-gray-500 uppercase font-semibold">Trained</span>
+                    </div>
+                    <div class="glass-panel px-4 md:px-6 py-3 md:py-4 rounded-2xl text-center hover-target">
+                        <span class="block text-xl md:text-2xl font-bold text-gray-900">MTCNA</span>
+                        <span class="text-[10px] text-gray-500 uppercase font-semibold">Certified</span>
+                    </div>
+                    <div class="glass-panel px-4 md:px-6 py-3 md:py-4 rounded-2xl text-center hover-target border-blue-400">
+                        <span class="block text-xl md:text-2xl font-bold text-blue-600">Active</span>
+                        <span class="text-[10px] text-gray-500 uppercase font-semibold">IT Executive</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-full flex justify-center items-end reveal-clip">
+                <img src="cbg.png" alt="Rehan" class="levitate relative z-10 max-h-[50vh] md:max-h-[75vh] object-contain drop-shadow-2xl hover-target">
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-16 md:py-24 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 md:mb-16 text-center reveal-item">Professional <span class="text-blue-600">Timeline</span></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-7 space-y-6 md:space-y-8">
+                    <div class="glass-panel p-6 md:p-8 rounded-3xl border-l-4 border-blue-600 hover-target relative overflow-hidden">
+                        <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-2xl flex items-center justify-center border border-gray-100 overflow-hidden shrink-0">
+                                    <img src="images.png" alt="Betopia Group" class="w-full h-full object-contain p-2" onerror="this.src='https://ui-avatars.com/api/?name=Betopia+Group&background=007AFF&color=fff'">
+                                </div>
+                                <div><h3 class="text-xl md:text-2xl font-bold">IT Executive</h3><p class="text-base md:text-lg text-blue-600 font-semibold">Betopia Group</p></div>
+                            </div>
+                            <span class="px-4 py-1.5 bg-blue-600 rounded-full text-[10px] font-bold text-white uppercase tracking-widest">Present</span>
+                        </div>
+                        <ul class="space-y-4 text-gray-600 text-sm md:text-base leading-relaxed">
+                            <li class="flex items-start gap-3"><i class="fas fa-bolt text-blue-500 mt-1"></i><span>Managing enterprise-level IT operations and ensuring 99.9% network uptime across the organization.</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-bolt text-blue-500 mt-1"></i><span>Leading the deployment of advanced server security protocols and firewall management.</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-bolt text-blue-500 mt-1"></i><span>Optimizing IT infrastructure costs while scaling hardware capabilities for high-performance teams.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel p-6 md:p-8 rounded-3xl border-l-4 border-gray-400 hover-target opacity-80">
+                        <div class="flex justify-between items-start mb-4">
+                            <div><h3 class="text-lg md:text-xl font-bold">IT & Network Intern</h3><p class="text-sm md:text-gray-600">BdCalling (Betopia Group)</p></div>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-[10px] font-bold text-gray-500">Completed</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-500 text-sm leading-relaxed">
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-gray-400 mt-1"></i><span>Built small-scale network infrastructures using switches, routers, and VLANs.</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-gray-400 mt-1"></i><span>Configured MikroTik (DHCP, NAT, PPPoE) and CCTV IP systems.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel p-6 md:p-8 rounded-3xl hover-target">
+                        <div class="flex items-center gap-3 mb-2"><i class="fas fa-graduation-cap text-blue-500 text-xl"></i><h3 class="text-lg md:text-xl font-bold">Diploma in Computer Science</h3></div>
+                        <p class="text-sm md:text-base text-gray-600 pl-8">Brahmanbaria Government Polytechnic Institute</p>
+                        <p class="text-xs text-gray-400 pl-8 mt-1">Class of 2025</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-col justify-start">
+                    <div class="reveal-clip rounded-3xl overflow-hidden glass-panel p-2 hover-target group max-w-md mx-auto lg:max-w-none">
+                        <img src="mypic.JPG" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 md:group-hover:scale-105" alt="Rehan Portrait">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="feed" class="py-16 md:py-24 bg-white/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6 text-center md:text-left">
+                <div class="max-w-2xl">
+                    <div class="flex justify-center md:justify-start items-center gap-3 mb-4">
+                        <div class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-[10px] font-bold flex items-center border border-green-100">
+                            <span class="sync-pulse"></span> LIVE SYNC ACTIVE
+                        </div>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold reveal-item">LinkedIn <span class="text-blue-600">Activity</span></h2>
+                    <p class="mt-4 text-gray-500 reveal-item text-base md:text-lg">My professional insights and technical breakthroughs synced from <span class="text-blue-600">@raiyatrehan</span>.</p>
+                </div>
+                <a href="https://linkedin.com/in/raiyatrehan" target="_blank" class="bright-up reveal-item flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all text-sm md:text-base">
+                    Follow on LinkedIn <i class="fab fa-linkedin ml-2"></i>
+                </a>
+            </div>
+
+            <div id="linkedin-post-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="linkedin-card glass-panel rounded-3xl overflow-hidden flex flex-col hover-target reveal-item">
+                    <div class="h-48 md:h-52 overflow-hidden relative">
+                        <span class="card-badge">IT Executive Journey</span>
+                        <img src="images.png" class="w-full h-full object-cover" alt="IT Journey Image">
+                    </div>
+                    <div class="p-6 md:p-8 space-y-4">
+                        <h3 class="font-bold text-lg md:text-xl leading-snug line-clamp-2">Excited to announce my new journey as IT Executive at Betopia Group!</h3>
+                        <p class="text-gray-500 text-sm line-clamp-3">Grateful for the opportunity to scale with such a dynamic team. Ready to tackle enterprise-level challenges.</p>
+                        <div class="pt-6 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-xs font-bold text-blue-600 flex items-center gap-2"><i class="fas fa-external-link-alt"></i> VIEW POST</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="linkedin-card glass-panel rounded-3xl overflow-hidden flex flex-col hover-target reveal-item">
+                    <div class="h-48 md:h-52 overflow-hidden relative">
+                        <span class="card-badge">Network Tech</span>
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="MikroTik Image">
+                    </div>
+                    <div class="p-6 md:p-8 space-y-4">
+                        <h3 class="font-bold text-lg md:text-xl leading-snug line-clamp-2">Mastering MikroTik: Configuration and VLSM implementation.</h3>
+                        <p class="text-gray-500 text-sm line-clamp-3">Efficient subnetting is the backbone of any reliable network. Today's deep dive into NAT/DHCP...</p>
+                        <div class="pt-6 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-xs font-bold text-blue-600 flex items-center gap-2"><i class="fas fa-external-link-alt"></i> VIEW POST</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-3xl flex items-center justify-center p-8 text-center border-dashed border-2 border-blue-200 reveal-item">
+                    <div class="space-y-4">
+                        <i class="fas fa-sync-alt fa-spin text-3xl text-blue-600"></i>
+                        <h3 class="font-bold text-gray-900">Listening for updates...</h3>
+                        <div id="linkedin-widget-mount"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 md:mb-16 text-center reveal-item">Technical <span class="text-blue-600">Arsenal</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="glass-panel p-6 md:p-8 rounded-3xl hover-target reveal-item">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-xl md:text-2xl text-blue-600 mb-6"><i class="fas fa-network-wired"></i></div>
+                    <h3 class="text-lg md:text-xl font-bold mb-4">Network Engineering</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">TCP/IP</span>
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">Subnetting</span>
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">VLANs</span>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 md:p-8 rounded-3xl hover-target reveal-item">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-50 rounded-2xl flex items-center justify-center text-xl md:text-2xl text-cyan-600 mb-6"><i class="fas fa-server"></i></div>
+                    <h3 class="text-lg md:text-xl font-bold mb-4">Configuration</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">MikroTik</span>
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">Packet Tracer</span>
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">NAT & DHCP</span>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 md:p-8 rounded-3xl hover-target reveal-item">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-xl md:text-2xl text-indigo-600 mb-6"><i class="fas fa-tools"></i></div>
+                    <h3 class="text-lg md:text-xl font-bold mb-4">System Support</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">Win/Linux OS</span>
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">CCTV & NVR</span>
+                        <span class="skill-tag px-3 py-1 bg-white border border-gray-100 rounded-lg text-xs md:text-sm text-gray-600 font-medium">Firewalls</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-gray-200 glass-panel mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <div><h4 class="text-xl md:text-2xl font-bold">MD. RAIYAT</h4><p class="text-gray-500 text-sm">Dhaka, Bangladesh</p><p class="text-blue-600 font-mono mt-1 font-bold text-sm">+880 1706020309</p></div>
+            <div class="flex gap-4">
+                <a href="https://linkedin.com/in/raiyatrehan" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full glass-panel flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all hover-target shadow-sm"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/raiyatrehan" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full glass-panel flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all hover-target shadow-sm"><i class="fab fa-facebook-f"></i></a>
+                <a href="mailto:rehanraiyat@gmail.com" class="w-10 h-10 md:w-12 md:h-12 rounded-full glass-panel flex items-center justify-center hover:bg-red-500 hover:text-white transition-all hover-target shadow-sm"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-gray-400 text-[10px] md:text-xs">© 2026 Md. Raiyat Bin Majib Rehan. All Rights Reserved.</div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://static.elfsight.com/platform/platform.js" async></script>
+
+    <script>
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Custom Cursor Logic - only run on desktop
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            window.addEventListener('mousemove', (e) => {
+                gsap.to(cursorDot, { left: e.clientX, top: e.clientY, duration: 0 });
+                gsap.to(cursorOutline, { left: e.clientX, top: e.clientY, duration: 0.15 });
+            });
+            document.querySelectorAll('.hover-target, a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+        }
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.reveal-clip').forEach(box => {
+            gsap.to(box, { scrollTrigger: box, clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.out" });
+        });
+        gsap.utils.toArray('.reveal-item').forEach((el, i) => {
+            gsap.from(el, { scrollTrigger: { trigger: el, start: "top 90%" }, y: 30, opacity: 0, duration: 1, delay: i * 0.05 });
+        });
+    </script>
+</body>
+</html>
